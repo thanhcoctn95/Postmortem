@@ -1,0 +1,57 @@
+{
+	"manifest_version": 3,
+	"name": "Postmortem",
+	"version": "1.0.0",
+	"description": "Screen recording & bug reporting tool for QA/Dev workflow",
+	"permissions": [
+		"storage",
+		"tabs",
+		"activeTab",
+		"scripting",
+		"downloads",
+		"webRequest",
+		"tabCapture",
+		"offscreen"
+	],
+	"host_permissions": ["<all_urls>"],
+	"background": {
+		"service_worker": "background/service-worker.js"
+	},
+	"content_scripts": [
+		{
+			"matches": ["<all_urls>"],
+			"js": ["content/content-script.js"],
+			"run_at": "document_start",
+			"all_frames": true
+		},
+		{
+			"matches": ["<all_urls>"],
+			"js": ["content/network-interceptor.js"],
+			"world": "MAIN",
+			"run_at": "document_start",
+			"all_frames": false
+		}
+	],
+	"action": {
+		"default_popup": "pages/recorder.html",
+		"default_icon": {
+			"16": "icons/icon16.png",
+			"32": "icons/icon32.png",
+			"48": "icons/icon48.png",
+			"128": "icons/icon128.png"
+		},
+		"default_title": "Postmortem"
+	},
+	"icons": {
+		"16": "icons/icon16.png",
+		"32": "icons/icon32.png",
+		"48": "icons/icon48.png",
+		"128": "icons/icon128.png"
+	},
+	"web_accessible_resources": [
+		{
+			"resources": ["shared/*.js"],
+			"matches": ["<all_urls>"]
+		}
+	]
+}

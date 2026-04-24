@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=400, initial-scale=1.0">
+  <title>Postmortem</title>
+  <link rel="stylesheet" href="recorder.css">
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="12" r="3" fill="currentColor"/>
+        </svg>
+        <span>Postmortem</span>
+      </div>
+      <button id="btn-history" class="icon-btn" title="Recording History">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 8v4l3 3"/>
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Status Panel -->
+    <div class="status-panel" id="status-panel">
+      <div class="status-indicator" id="status-indicator">
+        <span class="status-dot"></span>
+        <span class="status-text">Ready to record</span>
+      </div>
+      <div class="timer" id="timer">00:00</div>
+      <div class="stats" id="stats">
+        <span id="action-count">0 actions</span>
+        <span class="stats-divider">•</span>
+        <span id="api-count">0 requests</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="btn-record" class="btn btn-record">
+        <svg class="icon-record" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="12" r="8"/>
+        </svg>
+        <span id="btn-record-text">Start Recording</span>
+      </button>
+    </div>
+
+    <!-- Recording Options -->
+    <div class="options" id="options">
+      <label class="option">
+        <input type="checkbox" id="opt-capture-video" checked>
+        <span>Capture tab video</span>
+      </label>
+      <label class="option">
+        <input type="checkbox" id="opt-capture-api" checked>
+        <span>Log API requests</span>
+      </label>
+    </div>
+
+    <!-- Active Tab Info -->
+    <div class="tab-info" id="tab-info">
+      <div class="tab-favicon" id="tab-favicon"></div>
+      <div class="tab-details">
+        <div class="tab-title" id="tab-title">Loading...</div>
+        <div class="tab-url" id="tab-url"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>v1.0.0</span>
+      <a href="#" id="btn-settings">Settings</a>
+    </footer>
+  </div>
+
+  <script src="../shared/onboarding-store.js"></script>
+  <script src="../shared/file-store.js"></script>
+  <script src="../shared/video-store.js"></script>
+  <script src="recorder.js"></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Postmortem - Report</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="3" fill="currentColor"/>
+          </svg>
+          <span>Postmortem</span>
+        </div>
+      </div>
+
+      <!-- History List -->
+      <div class="history-section">
+        <h3 class="section-title">Recording History</h3>
+        <div class="history-list" id="history-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 8v4l3 3"/>
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+        <h2>No recording selected</h2>
+        <p>Select a recording from the history or start a new recording.</p>
+      </div>
+
+      <!-- Report View -->
+      <!-- Report View -->
+      <div class="report-view hidden" id="report-view">
+        <!-- Report Header -->
+        <header class="report-header">
+          <div class="report-title-section">
+            <div class="report-title-row">
+              <h1 class="report-title" id="report-title" title="Click to rename">Recording</h1>
+            </div>
+            <div class="report-meta">
+              <span id="report-date">-</span>
+              <span class="meta-divider">&bull;</span>
+              <span id="report-duration">-</span>
+              <span class="meta-divider">&bull;</span>
+              <span id="report-url">-</span>
+            </div>
+          </div>
+          <div class="report-actions">
+            <button class="btn btn-ghost" id="btn-rename" data-tooltip="Đổi tên recording" data-tooltip-pos="bottom">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </button>
+            <button class="btn btn-danger" id="btn-delete" data-tooltip="Xoá recording" data-tooltip-pos="bottom">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Two Column Layout (resizable) -->
+        <div class="report-content">
+          <!-- Left: Video -->
+          <div class="col-left" id="col-left">
+            <div class="video-section" id="video-section">
+              <div class="video-player-container">
+                <video id="video-player" controls playsinline></video>
+              </div>
+            </div>
+            <div class="video-title" id="video-title">Recording</div>
+            <div class="video-no-video hidden" id="video-no-video">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="4" width="16" height="14" rx="2"/>
+                <path d="M22 7l-4 3 4 3V7z"/>
+                <line x1="1" y1="1" x2="23" y2="23" stroke-width="2"/>
+              </svg>
+              <p>No video recorded</p>
+            </div>
+          </div>
+
+          <!-- Splitter -->
+          <div class="col-splitter" id="col-splitter" title="Drag to resize"></div>
+
+          <!-- Right: Tabbed panel -->
+          <div class="col-right" id="col-right">
+            <div class="main-tabs" role="tablist">
+              <button class="main-tab active" data-tab="network" role="tab">Network</button>
+              <button class="main-tab" data-tab="steps" role="tab">Steps</button>
+              <button class="main-tab" data-tab="environment" role="tab">Environment</button>
+              <button class="main-tab" data-tab="export" role="tab">Export</button>
+            </div>
+
+            <!-- Network Tab -->
+            <div class="main-tab-panel active" data-tab="network">
+              <section class="panel" id="panel-network">
+                <div class="panel-filters">
+                  <input type="text" class="filter-input" id="api-filter" placeholder="Filter">
+                  <label class="filter-checkbox">
+                    <input type="checkbox" id="api-errors-only">
+                    <span>Errors only</span>
+                  </label>
+                </div>
+                <div class="network-type-tabs" id="network-type-tabs">
+                  <button class="network-type-tab active" data-type="All">All</button>
+                  <button class="network-type-tab" data-type="Fetch/XHR">Fetch/XHR</button>
+                  <button class="network-type-tab" data-type="Doc">Doc</button>
+                  <button class="network-type-tab" data-type="CSS">CSS</button>
+                  <button class="network-type-tab" data-type="JS">JS</button>
+                  <button class="network-type-tab" data-type="Font">Font</button>
+                  <button class="network-type-tab" data-type="Img">Img</button>
+                  <button class="network-type-tab" data-type="Media">Media</button>
+                  <button class="network-type-tab" data-type="Manifest">Manifest</button>
+                  <button class="network-type-tab" data-type="Socket">Socket</button>
+                  <button class="network-type-tab" data-type="Wasm">Wasm</button>
+                  <button class="network-type-tab" data-type="Other">Other</button>
+                </div>
+                <div class="api-table-container">
+                  <table class="api-table">
+                    <thead>
+                      <tr>
+                        <th class="col-num">#</th>
+                        <th class="col-name">Name</th>
+                        <th class="col-method">Method</th>
+                        <th class="col-status">Status</th>
+                        <th class="col-domain">Domain</th>
+                        <th class="col-type">Type</th>
+                        <th class="col-initiator">Initiator</th>
+                        <th class="col-size">Size</th>
+                        <th class="col-time">Time</th>
+                      </tr>
+                    </thead>
+                    <tbody id="api-table-body">
+                      <!-- Populated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <!-- Steps Tab -->
+            <div class="main-tab-panel" data-tab="steps">
+              <section class="panel" id="panel-steps">
+                <div class="panel-header">
+                  <button class="btn btn-copy" id="btn-copy-steps">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="9" y="9" width="13" height="13" rx="2"/>
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                    </svg>
+                    Copy
+                  </button>
+                </div>
+                <div class="steps-list" id="steps-list">
+                  <!-- Populated by JS -->
+                </div>
+              </section>
+            </div>
+
+            <!-- Export Tab -->
+            <div class="main-tab-panel" data-tab="export">
+              <section class="panel" id="panel-export">
+                <div class="export-list">
+                  <button class="export-item" id="btn-download-video">
+                    <div class="export-item-left">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                      </svg>
+                      <span>Save to Folder</span>
+                    </div>
+                    <svg class="export-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </button>
+                  <button class="export-item" id="btn-export-html">
+                    <div class="export-item-left">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span>Export as HTML</span>
+                    </div>
+                    <svg class="export-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </button>
+                  <button class="export-item" id="btn-export-md">
+                    <div class="export-item-left">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span>Export as Markdown</span>
+                    </div>
+                    <svg class="export-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </button>
+                  <button class="export-item" id="btn-export-json">
+                    <div class="export-item-left">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      <span>Export as JSON</span>
+                    </div>
+                    <svg class="export-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </button>
+                  <button class="export-item export-item-zip" id="btn-export-zip">
+                    <div class="export-item-left">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 8v13H3V8"/>
+                        <path d="M1 3h22v5H1z"/>
+                        <path d="M10 12h4"/>
+                      </svg>
+                      <div>
+                        <span>Export as ZIP</span>
+                        <span class="export-item-desc">Video + Data + Viewer</span>
+                      </div>
+                    </div>
+                    <svg class="export-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <!-- Environment Tab -->
+            <div class="main-tab-panel" data-tab="environment">
+              <section class="panel" id="panel-environment">
+                <div class="env-content" id="env-content">
+                  <!-- Populated by JS -->
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="../vendor/jszip.min.js"></script>
+  <script src="../shared/onboarding-store.js"></script>
+  <script src="../shared/file-store.js"></script>
+  <script src="../shared/download-manager.js"></script>
+  <script src="../shared/video-store.js"></script>
+  <script src="report.js" type="module"></script>
+</body>
+</html>

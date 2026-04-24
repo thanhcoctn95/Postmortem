@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=400, initial-scale=1.0">
+  <title>Postmortem - Setup</title>
+  <link rel="stylesheet" href="recorder.css">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="12" r="3" fill="currentColor"/>
+        </svg>
+        <span>Postmortem</span>
+      </div>
+      <span class="onboarding-badge">Setup</span>
+    </header>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step-dot active" data-step="1">1</div>
+      <div class="step-line"></div>
+      <div class="step-dot" data-step="2">2</div>
+    </div>
+
+    <!-- Step 1: Welcome + Pick Folder -->
+    <div class="step" id="step-1">
+      <h2 class="step-title">Chào mừng!</h2>
+      <p class="step-desc">
+        Postmortem sẽ tự động lưu mỗi recording vào một thư mục riêng trên máy bạn:
+      </p>
+      <div class="preview-path">
+        <code><span id="preview-folder">📁 Chưa chọn thư mục</span></code>
+        <div class="preview-files">
+          <span class="file-tag">📹 video.webm</span>
+          <span class="file-tag">📄 report.html</span>
+          <span class="file-tag">📋 session.json</span>
+        </div>
+      </div>
+      <p class="step-desc">
+        Chọn một thư mục để lưu tất cả recordings. Bạn chỉ cần làm <strong>1 lần duy nhất</strong>.
+      </p>
+      <div class="step-actions">
+        <button class="btn btn-primary" id="btn-pick-folder">📂 Chọn thư mục</button>
+      </div>
+      <div class="folder-error hidden" id="folder-error">
+        <p></p>
+      </div>
+    </div>
+
+    <!-- Done -->
+    <div class="step hidden" id="step-done">
+      <div class="done-icon">✅</div>
+      <h2 class="step-title">Setup xong!</h2>
+      <p class="step-desc">
+        Từ giờ mỗi recording sẽ tự động lưu vào:
+      </p>
+      <div class="preview-path">
+        <code><span id="preview-folder-done">📁</span>/session-…/</code>
+        <div class="preview-files">
+          <span class="file-tag">📹 video.webm</span>
+          <span class="file-tag">📄 report.html</span>
+          <span class="file-tag">📋 session.json</span>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button class="btn btn-primary" id="btn-done">Bắt đầu Recording 🎬</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/onboarding-store.js"></script>
+  <script src="../shared/file-store.js"></script>
+  <script src="onboarding.js"></script>
+</body>
+</html>

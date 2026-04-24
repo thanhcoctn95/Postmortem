@@ -1,0 +1,20 @@
+{
+	"name": "postmortem-extension",
+	"version": "1.0.0",
+	"description": "Chrome extension — black box for your browser. Screen recording + network logs + DOM steps + environment snapshot.",
+	"private": true,
+	"scripts": {
+		"dev": "echo 'Load extension from ./extension in chrome://extensions (Developer mode)'",
+		"build": "echo 'Extension is ready to load - no build step needed'",
+		"zip": "cd extension && zip -r ../postmortem-extension.zip . -x '*.DS_Store' -x '*.svg'"
+	},
+	"keywords": [
+		"chrome-extension",
+		"screen-recording",
+		"bug-reporting",
+		"postmortem",
+		"QA"
+	],
+	"author": "thanhcoctn95",
+	"license": "MIT"
+}
